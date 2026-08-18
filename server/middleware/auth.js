@@ -8,7 +8,10 @@ const auth = (req, res, next) => {
     }
 
     const token = authHeader.split(' ')[1];
-    const secret = process.env.JWT_SECRET || 'super_secret_social_media_jwt_key_2026';
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      return res.status(500).json({ message: 'Server JWT secret not configured' });
+    }
 
     const decoded = jwt.verify(token, secret);
     req.user = decoded; // Contains id

@@ -3,7 +3,11 @@ import User from '../models/User.js';
 
 const { sign } = jwtPkg;
 
-const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_social_media_jwt_key_2026';
+const JWT_SECRET = process.env.JWT_SECRET;
+
+if (!JWT_SECRET) {
+  console.warn('JWT_SECRET is not set. Authentication tokens will not be signed securely. Set JWT_SECRET in your environment.');
+}
 
 export const register = async (req, res) => {
   try {
