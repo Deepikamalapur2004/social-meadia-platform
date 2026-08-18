@@ -1,0 +1,6 @@
+{
+  "name": "Social Media Platform",
+  "description": "Full-stack social media platform with feed, profile, messages, notifications, explore, and settings.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

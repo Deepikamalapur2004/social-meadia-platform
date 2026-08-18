@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Feed - Social Media Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <a href="/home.html" class="brand-logo">
+        <i class="fa-solid fa-shapes"></i>
+        <span>SocialApp</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li>
+          <a href="/home.html" class="nav-link active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="/explore.html" class="nav-link">
+            <i class="fa-solid fa-compass"></i>
+            <span>Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="/messages.html" class="nav-link">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Messages</span>
+          </a>
+        </li>
+        <li>
+          <a href="/notifications.html" class="nav-link">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+            <span class="badge" id="navBadge" style="display: none;">0</span>
+          </a>
+        </li>
+        <li>
+          <a href="/profile.html" class="nav-link">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+          </a>
+        </li>
+        <li>
+          <a href="/settings.html" class="nav-link">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="/profile.html" class="user-mini-card">
+          <img src="" alt="Avatar" class="avatar" id="sidebarAvatar">
+          <div class="user-mini-info">
+            <span class="user-mini-name" id="sidebarName">Loading...</span>
+            <span class="user-mini-username" id="sidebarUsername">@user</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Create Post Container -->
+      <div class="create-post-card">
+        <div class="create-post-header">
+          <img src="" alt="User" class="avatar" id="createPostAvatar">
+          <textarea id="postCaption" class="create-post-textarea" placeholder="What's happening? Share your thoughts, code, or design..."></textarea>
+        </div>
+
+        <div class="create-post-preview" id="imagePreviewContainer">
+          <img src="" id="imagePreview" alt="Upload Preview">
+          <button type="button" class="remove-preview-btn" id="removePreviewBtn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="create-post-actions">
+          <div class="post-action-buttons">
+            <label class="action-icon-btn" style="cursor: pointer;">
+              <i class="fa-solid fa-image"></i>
+              <span>Photo</span>
+              <input type="file" id="postImageInput" accept="image/*" style="display: none;">
+            </label>
+            <button type="button" class="action-icon-btn" onclick="document.getElementById('postCaption').focus()">
+              <i class="fa-solid fa-hashtag"></i>
+              <span>Tag</span>
+            </button>
+          </div>
+          <button type="button" class="btn-primary" id="submitPostBtn">Post</button>
+        </div>
+      </div>
+
+      <!-- Feed Filter Tabs -->
+      <div class="profile-tabs" style="margin-bottom: 20px;">
+        <button class="profile-tab-btn active" id="tabAll" onclick="setFeedFilter('all')">
+          <i class="fa-solid fa-globe"></i> For You
+        </button>
+        <button class="profile-tab-btn" id="tabFollowing" onclick="setFeedFilter('following')">
+          <i class="fa-solid fa-user-group"></i> Following
+        </button>
+        <button class="profile-tab-btn" id="tabPopular" onclick="setFeedFilter('popular')">
+          <i class="fa-solid fa-fire"></i> Popular
+        </button>
+      </div>
+
+      <!-- Posts Feed Stream -->
+      <div id="postsFeedContainer">
+        <div class="spinner"></div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <div class="widget-card">
+        <div class="search-bar">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" class="search-input" id="rightSidebarSearch" placeholder="Search posts or users...">
+        </div>
+      </div>
+
+      <div class="widget-card">
+        <div class="widget-title">
+          <span>Suggested Accounts</span>
+          <a href="/explore.html" style="font-size: 0.8rem; color: var(--primary);">See All</a>
+        </div>
+        <div id="suggestedUsersContainer">
+          <div class="spinner"></div>
+        </div>
+      </div>
+
+      <div class="widget-card">
+        <div class="widget-title">
+          <span>Trending Hashtags</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          <span class="demo-chip">#webdev</span>
+          <span class="demo-chip">#design</span>
+          <span class="demo-chip">#ai</span>
+          <span class="demo-chip">#technology</span>
+          <span class="demo-chip">#reactjs</span>
+          <span class="demo-chip">#startup</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+      <a href="/home.html" style="color: var(--primary); font-size: 1.3rem;"><i class="fa-solid fa-house"></i></a>
+      <a href="/explore.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-compass"></i></a>
+      <a href="/messages.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-paper-plane"></i></a>
+      <a href="/notifications.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-bell"></i></a>
+      <a href="/profile.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-user"></i></a>
+    </nav>
+  </div>
+
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

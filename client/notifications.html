@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - Social Media Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <a href="/home.html" class="brand-logo">
+        <i class="fa-solid fa-shapes"></i>
+        <span>SocialApp</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li>
+          <a href="/home.html" class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="/explore.html" class="nav-link">
+            <i class="fa-solid fa-compass"></i>
+            <span>Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="/messages.html" class="nav-link">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Messages</span>
+          </a>
+        </li>
+        <li>
+          <a href="/notifications.html" class="nav-link active">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+          </a>
+        </li>
+        <li>
+          <a href="/profile.html" class="nav-link">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+          </a>
+        </li>
+        <li>
+          <a href="/settings.html" class="nav-link">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="/profile.html" class="user-mini-card">
+          <img src="" alt="Avatar" class="avatar" id="sidebarAvatar">
+          <div class="user-mini-info">
+            <span class="user-mini-name" id="sidebarName">Loading...</span>
+            <span class="user-mini-username" id="sidebarUsername">@user</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <div class="widget-card" style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+        <h2 style="font-size: 1.2rem; font-weight: 700; color: var(--text-main);">Notifications</h2>
+        <button class="btn-outline" style="padding: 6px 14px; font-size: 0.8rem;" onclick="markAllNotificationsRead()">
+          <i class="fa-solid fa-check-double"></i> Mark all read
+        </button>
+      </div>
+
+      <div id="notificationsContainer">
+        <div class="spinner"></div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <div class="widget-card">
+        <div class="widget-title">
+          <span>Activity Overview</span>
+        </div>
+        <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">
+          Stay updated with interactions from creators you follow, post likes, direct messages, and new follower alerts.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav">
+      <a href="/home.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-house"></i></a>
+      <a href="/explore.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-compass"></i></a>
+      <a href="/messages.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-paper-plane"></i></a>
+      <a href="/notifications.html" style="color: var(--primary); font-size: 1.3rem;"><i class="fa-solid fa-bell"></i></a>
+      <a href="/profile.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-user"></i></a>
+    </nav>
+  </div>
+
+  <script type="module" src="/js/notifications.js"></script>
+</body>
+</html>

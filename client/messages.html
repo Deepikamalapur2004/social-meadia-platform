@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages - Social Media Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <a href="/home.html" class="brand-logo">
+        <i class="fa-solid fa-shapes"></i>
+        <span>SocialApp</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li>
+          <a href="/home.html" class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="/explore.html" class="nav-link">
+            <i class="fa-solid fa-compass"></i>
+            <span>Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="/messages.html" class="nav-link active">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Messages</span>
+          </a>
+        </li>
+        <li>
+          <a href="/notifications.html" class="nav-link">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+          </a>
+        </li>
+        <li>
+          <a href="/profile.html" class="nav-link">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+          </a>
+        </li>
+        <li>
+          <a href="/settings.html" class="nav-link">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="/profile.html" class="user-mini-card">
+          <img src="" alt="Avatar" class="avatar" id="sidebarAvatar">
+          <div class="user-mini-info">
+            <span class="user-mini-name" id="sidebarName">Loading...</span>
+            <span class="user-mini-username" id="sidebarUsername">@user</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area: Messaging Interface -->
+    <main class="main-content" style="max-width: 900px; padding: 16px;">
+      <div class="messages-layout">
+        <!-- Conversations List Sidebar -->
+        <div class="conversations-sidebar">
+          <div class="conversations-header">
+            <span>Direct Messages</span>
+          </div>
+          <div class="conversations-list" id="conversationsContainer">
+            <div class="spinner"></div>
+          </div>
+        </div>
+
+        <!-- Chat Thread Screen -->
+        <div class="chat-thread-container">
+          <div class="chat-header" id="chatHeader">
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Select a conversation to start chatting</p>
+          </div>
+
+          <div class="chat-messages" id="chatMessagesStream">
+            <div style="text-align: center; margin-top: 100px; color: var(--text-muted);">
+              <i class="fa-solid fa-comments" style="font-size: 3rem; margin-bottom: 16px; color: var(--primary);"></i>
+              <h3>Your Messages</h3>
+              <p style="font-size: 0.88rem;">Send private photos and messages to a friend or creator.</p>
+            </div>
+          </div>
+
+          <form class="chat-input-area" id="sendMessageForm" style="display: none;">
+            <input type="text" class="comment-input" id="messageInput" placeholder="Write a message..." required style="padding: 10px 16px;">
+            <button type="submit" class="btn-primary" style="padding: 10px 20px;">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mobile Nav -->
+    <nav class="mobile-nav">
+      <a href="/home.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-house"></i></a>
+      <a href="/explore.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-compass"></i></a>
+      <a href="/messages.html" style="color: var(--primary); font-size: 1.3rem;"><i class="fa-solid fa-paper-plane"></i></a>
+      <a href="/notifications.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-bell"></i></a>
+      <a href="/profile.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-user"></i></a>
+    </nav>
+  </div>
+
+  <script type="module" src="/js/messages.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Social Media Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <a href="/home.html" class="brand-logo">
+        <i class="fa-solid fa-shapes"></i>
+        <span>SocialApp</span>
+      </a>
+
+      <ul class="nav-menu">
+        <li>
+          <a href="/home.html" class="nav-link">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a href="/explore.html" class="nav-link">
+            <i class="fa-solid fa-compass"></i>
+            <span>Explore</span>
+          </a>
+        </li>
+        <li>
+          <a href="/messages.html" class="nav-link">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Messages</span>
+          </a>
+        </li>
+        <li>
+          <a href="/notifications.html" class="nav-link">
+            <i class="fa-solid fa-bell"></i>
+            <span>Notifications</span>
+          </a>
+        </li>
+        <li>
+          <a href="/profile.html" class="nav-link active">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+          </a>
+        </li>
+        <li>
+          <a href="/settings.html" class="nav-link">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <a href="/profile.html" class="user-mini-card">
+          <img src="" alt="Avatar" class="avatar" id="sidebarAvatar">
+          <div class="user-mini-info">
+            <span class="user-mini-name" id="sidebarName">Loading...</span>
+            <span class="user-mini-username" id="sidebarUsername">@user</span>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Profile Card -->
+      <div class="profile-card">
+        <img src="" alt="Cover Photo" class="profile-cover" id="profileCover">
+        <div class="profile-body">
+          <div class="profile-avatar-wrapper">
+            <img src="" alt="Profile Avatar" class="profile-avatar" id="profileAvatar">
+            <div id="profileActionBtnContainer">
+              <!-- Dynamically rendered Edit Profile or Follow button -->
+            </div>
+          </div>
+
+          <h2 class="profile-name" id="profileName">Loading User...</h2>
+          <p class="profile-username" id="profileUsername">@username</p>
+          <p class="profile-bio" id="profileBio">Bio information goes here...</p>
+
+          <div class="profile-stats-bar">
+            <div class="stat-item" id="postsStat">
+              <span class="stat-value" id="statPostsCount">0</span>
+              <span class="stat-label">Posts</span>
+            </div>
+            <div class="stat-item" id="followersStat" onclick="openConnectionsModal('followers')">
+              <span class="stat-value" id="statFollowersCount">0</span>
+              <span class="stat-label">Followers</span>
+            </div>
+            <div class="stat-item" id="followingStat" onclick="openConnectionsModal('following')">
+              <span class="stat-value" id="statFollowingCount">0</span>
+              <span class="stat-label">Following</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Content Tabs -->
+      <div class="profile-tabs">
+        <button class="profile-tab-btn active" id="tabUserPosts" onclick="switchProfileTab('posts')">
+          <i class="fa-solid fa-grid-2"></i> Posts
+        </button>
+        <button class="profile-tab-btn" id="tabSavedPosts" onclick="switchProfileTab('saved')" style="display: none;">
+          <i class="fa-solid fa-bookmark"></i> Saved
+        </button>
+      </div>
+
+      <!-- User Posts List Container -->
+      <div id="profilePostsContainer">
+        <div class="spinner"></div>
+      </div>
+    </main>
+
+    <!-- Right Sidebar -->
+    <aside class="right-sidebar">
+      <div class="widget-card">
+        <div class="widget-title">
+          <span>Suggested Creators</span>
+        </div>
+        <div id="profileSuggestedUsersContainer">
+          <div class="spinner"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav">
+      <a href="/home.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-house"></i></a>
+      <a href="/explore.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-compass"></i></a>
+      <a href="/messages.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-paper-plane"></i></a>
+      <a href="/notifications.html" style="color: var(--text-muted); font-size: 1.3rem;"><i class="fa-solid fa-bell"></i></a>
+      <a href="/profile.html" style="color: var(--primary); font-size: 1.3rem;"><i class="fa-solid fa-user"></i></a>
+    </nav>
+  </div>
+
+  <!-- Edit Profile Modal -->
+  <div class="modal-overlay" id="editProfileModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Profile</h3>
+        <button class="modal-close-btn" onclick="closeEditModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="editProfileForm">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="editNameInput" class="form-control" style="padding-left:14px;" required>
+        </div>
+
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="editUsernameInput" class="form-control" style="padding-left:14px;" required>
+        </div>
+
+        <div class="form-group">
+          <label>Bio</label>
+          <textarea id="editBioInput" class="form-control" style="padding-left:14px; height: 80px; resize: none;"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Profile Picture URL</label>
+          <input type="text" id="editProfileImageInput" class="form-control" style="padding-left:14px;" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label>Upload Profile Photo</label>
+          <input type="file" id="editProfileImageFile" class="form-control" accept="image/*">
+          <div style="margin-top:8px; display:flex; gap:8px;">
+            <button type="button" class="btn-outline" id="removeProfileImageBtn">Remove Profile Photo</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Cover Photo URL</label>
+          <input type="text" id="editCoverImageInput" class="form-control" style="padding-left:14px;" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label>Upload Cover Photo</label>
+          <input type="file" id="editCoverImageFile" class="form-control" accept="image/*">
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px;">
+          <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancel</button>
+          <button type="submit" class="btn-primary" id="saveProfileBtn">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Connections (Followers/Following) Modal -->
+  <div class="modal-overlay" id="connectionsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="connectionsModalTitle">Connections</h3>
+        <button class="modal-close-btn" onclick="closeConnectionsModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="connectionsListContainer" style="max-height: 350px; overflow-y: auto;">
+        <div class="spinner"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/profile.js"></script>
+</body>
+</html>

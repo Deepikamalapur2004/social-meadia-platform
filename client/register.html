@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Social Media Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(124, 58, 237, 0.05)), var(--bg-body);
+      padding: 20px;
+    }
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 460px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-brand {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .auth-brand i {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .auth-brand h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .auth-brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .form-input-wrapper {
+      position: relative;
+    }
+    .form-input-wrapper i.input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px 11px 42px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.9rem;
+      transition: var(--transition-fast);
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="auth-brand">
+      <i class="fa-solid fa-shapes"></i>
+      <h1>Create Account</h1>
+      <p>Join thousands of creators & builders today</p>
+    </div>
+
+    <form id="registerForm">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <div class="form-input-wrapper">
+          <i class="fa-solid fa-id-card input-icon"></i>
+          <input type="text" id="name" class="form-control" placeholder="e.g. Jordan Miller" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="form-input-wrapper">
+          <i class="fa-solid fa-at input-icon"></i>
+          <input type="text" id="username" class="form-control" placeholder="e.g. jordan_m" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <div class="form-input-wrapper">
+          <i class="fa-solid fa-envelope input-icon"></i>
+          <input type="email" id="email" class="form-control" placeholder="jordan@example.com" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="form-input-wrapper">
+          <i class="fa-solid fa-lock input-icon"></i>
+          <input type="password" id="password" class="form-control" placeholder="Min 6 characters" required minlength="6">
+          <i class="fa-solid fa-eye toggle-password" id="togglePassword"></i>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="bio">Bio (Optional)</label>
+        <textarea id="bio" class="form-control" style="padding-left: 14px; height: 70px; resize: none;" placeholder="Tell the world a bit about yourself..."></textarea>
+      </div>
+
+
+      <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; margin-top: 8px;" id="registerSubmitBtn">
+        Create Account
+      </button>
+    </form>
+
+    <p style="text-align: center; margin-top: 20px; font-size: 0.88rem; color: var(--text-muted);">
+      Already have an account? <a href="/login.html" style="color: var(--primary); font-weight: 600;">Log in</a>
+    </p>
+  </div>
+
+  <script type="module">
+    import { apiFetch, setAuth, showToast } from '/js/main.js';
+
+    // Password Toggle
+    const togglePass = document.getElementById('togglePassword');
+    const passInput = document.getElementById('password');
+    togglePass.addEventListener('click', () => {
+      const type = passInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passInput.setAttribute('type', type);
+      togglePass.classList.toggle('fa-eye');
+      togglePass.classList.toggle('fa-eye-slash');
+    });
+
+    // Profile image upload removed from registration flow by design.
+
+    // Form Submit
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const bio = document.getElementById('bio').value.trim();
+      const btn = document.getElementById('registerSubmitBtn');
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Creating Account...';
+
+      try {
+        const payload = new FormData();
+        payload.append('name', name);
+        payload.append('username', username);
+        payload.append('email', email);
+        payload.append('password', password);
+        payload.append('bio', bio);
+
+        // Profile image is not collected during registration.
+
+        const data = await apiFetch('/auth/register', {
+          method: 'POST',
+          body: payload,
+        });
+
+        if (data && data.token) {
+          setAuth(data.token, data.user);
+          showToast('Account created successfully!');
+          setTimeout(() => {
+            window.location.href = '/home.html';
+          }, 600);
+        }
+      } catch (err) {
+        showToast(err.message || 'Registration failed', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

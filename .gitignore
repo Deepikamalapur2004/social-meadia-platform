@@ -1,0 +1,5 @@
+/.env
+/.env.example
+/.gitignore.txt
+/package-lock.json
+/package.json

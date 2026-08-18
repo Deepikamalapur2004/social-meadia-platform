@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Social Media Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.05), rgba(124, 58, 237, 0.05)), var(--bg-body);
+      padding: 20px;
+    }
+    .auth-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 440px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-lg);
+    }
+    .auth-brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .auth-brand i {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+    .auth-brand h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+    .auth-brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    .form-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+    .form-input-wrapper {
+      position: relative;
+    }
+    .form-input-wrapper i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px 12px 42px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      transition: var(--transition-fast);
+    }
+    .form-control:focus {
+      border-color: var(--primary);
+      background: var(--bg-card);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+    .toggle-password {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .demo-accounts {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+    .demo-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .demo-chip {
+      background: rgba(79, 70, 229, 0.08);
+      color: var(--primary);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      padding: 6px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .demo-chip:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="auth-brand">
+      <i class="fa-solid fa-shapes"></i>
+      <h1>Welcome Back</h1>
+      <p>Log in to connect with your community</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginInput">Email or Username</label>
+        <div class="form-input-wrapper">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="loginInput" class="form-control" placeholder="Enter username or email" required>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="form-input-wrapper">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" id="password" class="form-control" placeholder="Enter your password" required>
+          <i class="fa-solid fa-eye toggle-password" id="togglePassword"></i>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width: 100%; padding: 12px; margin-top: 8px;" id="loginSubmitBtn">
+        Log In
+      </button>
+    </form>
+
+    <div class="demo-accounts">
+      <p class="demo-title">⚡ Quick Demo One-Click Login</p>
+      <div class="demo-chips">
+        <button class="demo-chip" onclick="fillDemo('sarah_c')">Sarah (Product Designer)</button>
+        <button class="demo-chip" onclick="fillDemo('arivera')">Alex (Software Engineer)</button>
+        <button class="demo-chip" onclick="fillDemo('elena_art')">Elena (Artist)</button>
+      </div>
+    </div>
+
+    <p style="text-align: center; margin-top: 24px; font-size: 0.88rem; color: var(--text-muted);">
+      Don't have an account? <a href="/register.html" style="color: var(--primary); font-weight: 600;">Sign up</a>
+    </p>
+  </div>
+
+  <script type="module">
+    import { apiFetch, setAuth, showToast } from '/js/main.js';
+
+    // Password Toggle
+    const togglePass = document.getElementById('togglePassword');
+    const passInput = document.getElementById('password');
+    togglePass.addEventListener('click', () => {
+      const type = passInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passInput.setAttribute('type', type);
+      togglePass.classList.toggle('fa-eye');
+      togglePass.classList.toggle('fa-eye-slash');
+    });
+
+    // Quick demo trigger
+    window.fillDemo = (username) => {
+      document.getElementById('loginInput').value = username;
+      document.getElementById('password').value = 'Password123!';
+      document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+    };
+
+    // Form Submit
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const loginInput = document.getElementById('loginInput').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const btn = document.getElementById('loginSubmitBtn');
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Logging in...';
+
+      try {
+        const data = await apiFetch('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ loginInput, password }),
+        });
+
+        if (data && data.token) {
+          setAuth(data.token, data.user);
+          showToast('Logged in successfully!');
+          setTimeout(() => {
+            window.location.href = '/home.html';
+          }, 600);
+        }
+      } catch (err) {
+        showToast(err.message || 'Login failed', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = 'Log In';
+      }
+    });
+  </script>
+</body>
+</html>
